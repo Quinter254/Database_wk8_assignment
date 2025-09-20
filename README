@@ -1,0 +1,74 @@
+# Library Management System Database
+
+## Overview
+This project is a **Library Management System** database designed using **MySQL**.  
+It manages **books, authors, members, categories**, and tracks which books are borrowed by which members.  
+The database demonstrates proper **relational design** with **primary keys, foreign keys, and many-to-many relationships**.
+
+---
+
+## Database Structure
+
+### Tables:
+
+1. **Members**
+   - Stores library members’ personal information.
+   - Columns: `member_id` (PK), `first_name`, `last_name`, `email` (unique), `phone`, `join_date`.
+
+2. **Authors**
+   - Stores book authors.
+   - Columns: `author_id` (PK), `first_name`, `last_name`.
+
+3. **Books**
+   - Stores books available in the library.
+   - Columns: `book_id` (PK), `title`, `author_id` (FK), `isbn` (unique), `published_year`, `copies_available`.
+
+4. **BorrowRecords**
+   - Tracks which member borrows which book and the borrow/return dates.
+   - Columns: `borrow_id` (PK), `member_id` (FK), `book_id` (FK), `borrow_date`, `return_date`.
+
+5. **Categories**
+   - Stores book categories.
+   - Columns: `category_id` (PK), `category_name` (unique).
+
+6. **BookCategories**
+   - Junction table for the **many-to-many relationship** between books and categories.
+   - Columns: `book_id` (FK), `category_id` (FK), Primary Key (`book_id`, `category_id`).
+
+---
+
+## Relationships
+
+- **One-to-Many**
+  - Authors → Books (one author can write many books)
+  - Members → BorrowRecords (one member can borrow many books)
+
+- **Many-to-Many**
+  - Books ↔ Categories (a book can belong to multiple categories, a category can include multiple books)
+
+- **Foreign Keys**
+  - `author_id` in `Books` references `Authors(author_id)`
+  - `member_id` in `BorrowRecords` references `Members(member_id)`
+  - `book_id` in `BorrowRecords` references `Books(book_id)`
+  - `book_id` and `category_id` in `BookCategories` reference `Books(book_id)` and `Categories(category_id)` respectively
+
+---
+
+## SQL File
+
+- The database is implemented in **`LibraryDB.sql`**.
+- Contains:
+  - `CREATE DATABASE` and `USE` statements
+  - `CREATE TABLE` statements with constraints
+  - Sample `INSERT` statements for testing
+
+---
+
+## How to Use
+
+1. Open MySQL Workbench (or any MySQL client)
+2. Execute the SQL file `LibraryDB.sql` to create the database and tables
+3. Test the database with SELECT statements, e.g.:
+   ```sql
+   SELECT * FROM Members;
+   SELECT * FROM Books;
